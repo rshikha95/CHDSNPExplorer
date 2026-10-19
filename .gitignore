@@ -1,0 +1,13 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user
+.RDataTmp*
+.library/
+annovar/
+raw_data/
+fimo_out/
+processed_data/
+*.tar.gz
+*.sqlite

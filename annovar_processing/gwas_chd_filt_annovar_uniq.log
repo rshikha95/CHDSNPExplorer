@@ -1,0 +1,13 @@
+ANNOVAR Version:
+	$Date: 2020-06-07 23:56:37 -0400 (Sun,  7 Jun 2020) $
+ANNOVAR Information:
+	For questions, comments, documentation, bug reports and program update, please visit http://www.openbioinformatics.org/annovar/
+ANNOVAR Command:
+	C:/Users/vashs/OneDrive/Documents/CHD_Project/computationalPaperDraft/annovar/annotate_variation.pl C:/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/annovar_processing/annovarInput_gwas_filtered_chd_uniq.txt C:/Users/vashs/OneDrive/Documents/CHD_Project/POSTDOC_PROJECT/new_analysis/annovar/humandb -build hg38 -out C:/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/annovar_processing/gwas_chd_filt_annovar_uniq -dbtype ensGene
+ANNOVAR Started:
+	Tue Oct 13 02:12:00 2026
+NOTICE: The --geneanno operation is set to ON by default
+NOTICE: Output files are written to C:/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/annovar_processing/gwas_chd_filt_annovar_uniq.variant_function, C:/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/annovar_processing/gwas_chd_filt_annovar_uniq.exonic_variant_function
+NOTICE: Reading gene annotation from C:\Users\vashs\OneDrive\Documents\CHD_Project\POSTDOC_PROJECT\new_analysis\annovar\humandb\hg38_ensGene.txt ... Done with 89732 transcripts (including 28806 without coding sequence annotation) for 42087 unique genes
+NOTICE: Processing next batch with 3755 unique variants in 3755 input lines
+NOTICE: Variants with invalid input format are written to C:/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/annovar_processing/gwas_chd_filt_annovar_uniq.invalid_input

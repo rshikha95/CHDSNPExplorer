@@ -1,0 +1,31 @@
+Package: CHDSNPExplorer
+Type: Package
+Title: A Workflow to Analyze Congenital Heart Disease (CHD) Associated noncoding SNPs 
+Version: 0.1.0
+Authors@R: person("Shikha", "Vashisht", email = "svashisht@iimcb.gov.pl", role = c("aut", "cre"))
+Maintainer: Shikha Vashisht <svashisht@iimcb.gov.pl>
+Description: Provides a suite of functions to download, filter and annotate noncoding
+    SNPs associated with Congenital Heart Disease (CHD). It includes computational 
+    methods to identify putative cardiac enhancers from noncoding SNPs and 
+    perform downstream analyses including TFBS, evolutionary conservation analysis 
+    and eQTL finding, replicating the workflow from Vashisht et al. (2025).
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.2.3
+LazyData: true
+Imports:            
+    dplyr,
+    data.table,
+    readxl,
+    stringr,
+    here,
+    httr,
+    DBI,
+    RSQLite,
+    GenomicRanges,
+    rtracklayer,
+    BSgenome.Hsapiens.UCSC.hg38,
+    Biostrings,
+    JASPAR2020,
+    TFBSTools,
+    

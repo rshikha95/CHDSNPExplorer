@@ -1,0 +1,74 @@
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-04 04:36:19.170368
+#########################################################
+
+---[ 0/8 ] Installing and loading the CHDSNPExplorer package...
+Installing 25 packages: rlang, cli, bit, R6, hms, utf8, pillar, magrittr, tibble, cpp11, bit64, openssl, mime, jsonlite, curl, rprojroot, stringi, generics, JASPAR2020, BSgenome.Hsapiens.UCSC.hg38, RSQLite, here, stringr, readxl, data.table
+Error in value[[3L]](cond) : 
+  FATAL: Failed to install or load the CHDSNPExplorer package. Error: System command 'R' failed
+Calls: tryCatch -> tryCatchList -> tryCatchOne -> <Anonymous>
+In addition: There were 12 warnings (use warnings() to see them)
+Execution halted
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-04 05:47:36.490774
+#########################################################
+
+Loading required package: remotes
+Using local library at: .library
+Installing local package 'CHDSNPExplorer' and its dependencies...
+Installing 11 packages: rlang, cli, hms, utf8, pillar, magrittr, tibble, mime, RSQLite, stringr, readxl
+Error in value[[3L]](cond) : 
+  FATAL: Failed to install or load CHDSNPExplorer. Error: there is no package called ‘CHDSNPExplorer’. Check that your DESCRIPTION file is correct and all dependencies are available on CRAN/Bioconductor.
+Calls: tryCatch -> tryCatchList -> tryCatchOne -> <Anonymous>
+In addition: Warning message:
+In i.p(...) :
+  installation of package ‘/tmp/RtmpaOK2iX/filedd5573d79c0/CHDSNPExplorer_0.1.0.tar.gz’ had non-zero exit status
+Execution halted
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-04 10:00:44.191388
+#########################################################
+
+Loading required package: remotes
+Using local library at: /mnt/c/Users/vashs/OneDrive/Documents/R_Shiny/CHDSNPExplorer/.library
+Installing local package 'CHDSNPExplorer' and its dependencies...
+Error in value[[3L]](cond) : 
+  FATAL: Failed to install or load CHDSNPExplorer. Error: there is no package called ‘CHDSNPExplorer’. Check that your DESCRIPTION file is correct and all dependencies are available on CRAN/Bioconductor.
+Calls: tryCatch -> tryCatchList -> tryCatchOne -> <Anonymous>
+In addition: Warning message:
+In i.p(...) :
+  installation of package ‘/tmp/RtmpnL6FTY/file1c0a776bac67/CHDSNPExplorer_0.1.0.tar.gz’ had non-zero exit status
+Execution halted
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-17 14:45:33
+#########################################################
+
+Loading required package: remotes
+Using local library at: C:\Users\vashs\OneDrive\Documents\R_Shiny\CHDSNPExplorer\.library
+Installing local package 'CHDSNPExplorer' and its dependencies...
+
+There were 25 warnings (use warnings() to see them)
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-17 14:46:38
+#########################################################
+
+Using local library at: C:\Users\vashs\OneDrive\Documents\R_Shiny\CHDSNPExplorer\.library
+Installing local package 'CHDSNPExplorer' and its dependencies...
+
+
+#########################################################
+STARTING SCHEDULED PIPELINE RUN AT: 2025-11-17 14:48:06
+#########################################################
+
+Loading required package: remotes
+Using local library at: C:\Users\vashs\OneDrive\Documents\R_Shiny\CHDSNPExplorer\.library
+Installing local package 'CHDSNPExplorer' and its dependencies...
