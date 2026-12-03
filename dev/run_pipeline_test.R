@@ -149,7 +149,7 @@ fimo_results_path <- run_tfbs_analysis(
 
 )
 
-# Call the next function to perform Conservation Analysis of putative enhancers
+# Call function to perform Conservation Analysis of putative enhancers
 
 message("\n--- RUNNING Conservation Analysis ---")
 
@@ -235,13 +235,6 @@ gh_args <- c(
 message("Executing GitHub release upload...")
 release_output <- system2(gh_exe, args = gh_args, stdout = TRUE, stderr = TRUE)
 cat(release_output, sep = "\n")
-if (any(grepl("https://github.com/.*/releases/tag/", release_output))) {
-  message("SUCCESS: New release created and database uploaded.")
-} else {
-  warning("FAILURE: GitHub release command failed.")
-  warning("Output from gh CLI:")
-  cat(release_output, sep = "\n")
-}
 
 
 # --- CLEANUP AND FINAL MESSAGE ---

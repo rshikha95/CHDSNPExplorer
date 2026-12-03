@@ -7,16 +7,17 @@
 #' potential regulatory SNPs.
 #'
 #' @param final_detailed_table A data.frame/data.table containing the enhancer-SNP
-#'   associations. Must include 'enh_chr', 'snp_pos', and 'risk_allele' (or 'rs_ID').
+#'   associations. Must include 'enh_chr', 'snp_pos' and 'risk_allele' (or 'rs_ID').
 #' @param path_to_gtex_dir The directory containing the GTEx heart tissue egenes files.
 #'
 #' @return A single data.table containing all found eQTL overlaps from all GTEx
-#'   tissue files, or NULL if no overlaps are found.
+#'   tissue files or NULL if no overlaps are found.
 #'
 #' @import data.table dplyr stringr here
 #' @export
 run_gtex_intersection <- function(final_detailed_table,
-                                  path_to_gtex_dir) {
+                                  path_to_gtex_dir,
+                                  processed_data_dir = "processed_data"){
 
   message("\n--- Performing GTEx eQTL Data Intersection ---")
 
@@ -101,3 +102,6 @@ run_gtex_intersection <- function(final_detailed_table,
   }
 }
 
+#' @rdname run_gtex_intersection
+#' @export
+cs_map_eqtl <- run_gtex_intersection

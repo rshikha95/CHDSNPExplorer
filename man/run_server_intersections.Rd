@@ -2,39 +2,58 @@
 % Please edit documentation in R/automate_server_intersection.R
 \name{run_server_intersections}
 \alias{run_server_intersections}
-\title{Automate Server-Side CHD-SNPs and Epigenetic data Intersections}
+\alias{cs_intersect_chip}
+\title{Part B: Automate Server-Side Intersections (robust against VPN drops)}
 \usage{
 run_server_intersections(
   gwas_bed_path,
   clinvar_bed_path,
   server_user,
   server_ip,
-  server_project_dir
+  server_project_dir,
+  poll_interval_sec = 60,
+  max_job_wait_hours = 24,
+  max_vpn_wait_min = 120
+)
+
+cs_intersect_chip(
+  gwas_bed_path,
+  clinvar_bed_path,
+  server_user,
+  server_ip,
+  server_project_dir,
+  poll_interval_sec = 60,
+  max_job_wait_hours = 24,
+  max_vpn_wait_min = 120
 )
 }
 \arguments{
-\item{gwas_bed_path}{Path to the local GWAS non-coding BED file to upload.}
+\item{gwas_bed_path}{Path to the local GWAS non-coding BED file.}
 
-\item{clinvar_bed_path}{Path to the local ClinVar non-coding BED file to upload.}
+\item{clinvar_bed_path}{Path to the local ClinVar non-coding BED file.}
 
-\item{server_user}{Your username on the server.}
+\item{server_user}{Username on the server.}
 
-\item{server_ip}{The IP address or domain name of your server.}
+\item{server_ip}{IP address or domain name of the server.}
 
-\item{server_project_dir}{The absolute path to the project directory on the server.}
+\item{server_project_dir}{Absolute path to the project directory on the server.}
 
-\item{...}{(parameters are the same as before)}
+\item{poll_interval_sec}{Seconds between completion checks.}
+
+\item{max_job_wait_hours}{Stop waiting for the server job after this many hours.}
+
+\item{max_vpn_wait_min}{Stop if the server stays unreachable for this many minutes.}
 }
 \value{
-The file path to the downloaded `intersection_results.tar.gz` archive.
-
-The file path to the downloaded `intersection_results.tar.gz`.
+The path of the folder with the extracted results.
 }
 \description{
-This function automates the server-side workflow. It uses `scp` to upload the
-local BED files, then uses `ssh` to execute the intersection script on the
-server and finally uses `scp` again to download the results archive.
+Uploads the BED files, starts the intersection script in a detached 'screen'
+session, monitors the server until a flag file appears, downloads the results
+archive and extracts it. Every ssh and scp call has a time limit and is
+retried. If R is stopped or the VPN drops, running the function again
+resumes monitoring the same server job instead of starting a new one.
 }
 \details{
-Requires passwordless SSH to be configured for the server.
+Requires passwordless SSH to be configured.
 }

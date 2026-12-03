@@ -8,7 +8,7 @@
 #' PhastCons and PhyloP conservation scores for each unique enhancer region.
 #'
 #' @param final_detailed_table A data.frame or data.table containing the detailed
-#'   enhancer-SNP association data, typically the output of the summarization step.
+#'   enhancer-SNP association data, the output of the summarization step.
 #' @param processed_data_dir The directory where intermediate and final files will be stored.
 #' @param wsl_exe_path Full path to the 'wsl.exe' executable on Windows.
 #' @param conda_exe_in_wsl Full path to the 'conda' executable inside WSL.
@@ -77,7 +77,7 @@ run_conservation_analysis <- function(final_detailed_table,
 
   phastcons_output_path_windows <- here::here(processed_data_dir, "conserved_PutEnh_phastcons.bed")
 
-  # Helper function for path conversion
+  # A function for file path format conversion
   win_to_wsl_path <- function(win_path) {
     abs_path <- normalizePath(win_path, mustWork = FALSE)
     path_no_colon <- gsub(":", "", abs_path); path_forward_slash <- gsub("\\\\", "/", path_no_colon)
@@ -90,7 +90,7 @@ run_conservation_analysis <- function(final_detailed_table,
   phastcons_output_wsl <- win_to_wsl_path(phastcons_output_path_windows)
 
   wsl_bw_args <- c(
-    conda_exe_in_wsl, "run", "-n", "base", # Assuming the tool is in your base environment
+    conda_exe_in_wsl, "run", "-n", "base", # Assuming the tool is in my base environment
     "bigWigAverageOverBed", "-minMax",
     phastcons_bw_wsl,
     conservation_input_wsl,
@@ -118,3 +118,7 @@ run_conservation_analysis <- function(final_detailed_table,
     return(NULL)
   }
 }
+
+#' @rdname run_conservation_analysis
+#' @export
+cs_score_conservation <- run_conservation_analysis

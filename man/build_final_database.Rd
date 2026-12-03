@@ -2,14 +2,23 @@
 % Please edit documentation in R/create_database.R
 \name{build_final_database}
 \alias{build_final_database}
+\alias{cs_build_db}
 \title{Build the Final SQLite Database}
 \usage{
-build_final_database(project_root_path = here::here())
+build_final_database(
+  project_root_path = here::here(),
+  refresh_annotations = FALSE
+)
+
+cs_build_db(project_root_path = here::here(), refresh_annotations = FALSE)
 }
 \arguments{
 \item{project_root_path}{The root directory of the project, where all the
-subdirectories like 'config', 'processed_data', and 'fimo_out' are located.
+subdirectories like 'config', 'processed_data' and 'fimo_out' are located.
 Defaults to the current project root using `here::here()`.}
+
+\item{refresh_annotations}{If TRUE the cached gene annotation file is
+ignored and downloaded again.}
 }
 \value{
 The file path to the final, completed SQLite database.
@@ -17,5 +26,5 @@ The file path to the final, completed SQLite database.
 \description{
 This function takes all the final, processed data tables from the pipeline,
 reads them and writes them into a single, indexed SQLite database file,
-which will be used by the Shiny application.
+which will be later used by the Shiny application.
 }

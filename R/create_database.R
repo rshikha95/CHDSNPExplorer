@@ -7,7 +7,7 @@
 #' the gene coordinates are reproducible.
 #'
 #' @param host Archive host. Default is the Ensembl release 105 (Dec 2021) archive.
-#' @param retries Number of attempts before giving up.
+#' @param re-tries Number of attempts before giving up.
 #' @return A data.frame with the seven columns that getBM() would return.
 #' @keywords internal
 get_gene_annotations_archive <- function(host = "https://dec2021.archive.ensembl.org",
@@ -60,7 +60,7 @@ get_gene_annotations_gtf <- function(config_dir) {
   gtf_url  <- "https://ftp.ensembl.org/pub/release-105/gtf/homo_sapiens/Homo_sapiens.GRCh38.105.gtf.gz"
   gtf_path <- file.path(config_dir, "Homo_sapiens.GRCh38.105.gtf.gz")
   if (!file.exists(gtf_path)) {
-    message("    Downloading GTF file (about 50 MB)...")
+    message("    Downloading GTF file (file size is about 50 MB)...")
     options(timeout = max(600, getOption("timeout")))
     utils::download.file(gtf_url, gtf_path, mode = "wb")
   }
@@ -83,10 +83,10 @@ get_gene_annotations_gtf <- function(config_dir) {
 #'
 #' This function takes all the final, processed data tables from the pipeline,
 #' reads them and writes them into a single, indexed SQLite database file,
-#' which will be used by the Shiny application.
+#' which will be later used by the Shiny application.
 #'
 #' @param project_root_path The root directory of the project, where all the
-#'   subdirectories like 'config', 'processed_data', and 'fimo_out' are located.
+#'   subdirectories like 'config', 'processed_data' and 'fimo_out' are located.
 #'   Defaults to the current project root using `here::here()`.
 #' @param refresh_annotations If TRUE the cached gene annotation file is
 #'   ignored and downloaded again.
@@ -128,7 +128,7 @@ build_final_database <- function(project_root_path = here::here(),
     final_tables_list$S3_ClinVar_SNPs <- data.table::fread(path_table3_clinvar)
     final_tables_list$S4_Putative_Enhancers_Detailed <- data.table::fread(path_table4_putenh)
 
-    # Table 5 (TFBS Motifs) - filter for significance
+    # Table 5 (TFBS Motifs) - filter for significance level
     fimo_raw_lines <- readLines(path_table5_motifs)
     fimo_clean_lines <- fimo_raw_lines[!startsWith(fimo_raw_lines, "#")]
     fimo_header <- fimo_clean_lines[1]
@@ -139,10 +139,8 @@ build_final_database <- function(project_root_path = here::here(),
                                   sep = "\t",
                                   col.names = strsplit(fimo_header, "\t")[[1]])
     final_tables_list$S5_TFBS_Motifs <- fimo_raw[`q-value` < 0.05]
-
     final_tables_list$S6_Conservation <- data.table::fread(path_table6_conservation)
     final_tables_list$S7_eQTL_Overlaps <- data.table::fread(path_table7_eqtl)
-
     message(" -> Successfully read all source tables.")
   }, error = function(e) {
     stop("Failed to read one of the final data tables. Please check paths and file existence. Error: ", e$message)
@@ -161,13 +159,13 @@ build_final_database <- function(project_root_path = here::here(),
     )
   }
 
-  # 3b. Otherwise download directly from the archive (no biomaRt)
+  # Otherwise download directly from the archive (no biomaRt usage required)
   if (is.null(gene_annotations_raw)) {
     message(" -> Downloading from the Dec 2021 archive...")
     gene_annotations_raw <- get_gene_annotations_archive()
   }
 
-  # 3c. Last resort: GTF file from the Ensembl FTP server
+  # Last option: GTF file from the Ensembl FTP server if nothing works
   if (is.null(gene_annotations_raw)) {
     message(" -> Archive unavailable, falling back to the GTF file...")
     gene_annotations_raw <- tryCatch(
@@ -204,7 +202,7 @@ build_final_database <- function(project_root_path = here::here(),
 
   final_tables_list$GeneAnnotations <- gene_annotations_df
 
-  # --- 5. Connect to and Write to the Database ---
+  # --- Connect and Write to the Database ---
   message("\n--- Writing all tables to database at: ", db_path, " ---")
   db_con <- DBI::dbConnect(RSQLite::SQLite(), db_path)
   on.exit(try(DBI::dbDisconnect(db_con), silent = TRUE), add = TRUE)
@@ -217,7 +215,7 @@ build_final_database <- function(project_root_path = here::here(),
     }
   }
 
-  # --- 6. Create Indexes ---
+  # --- Create Indexes ---
   message("\n -> Creating final indexes on database tables...")
   index_sql <- c(
     "CREATE INDEX IF NOT EXISTS idx_S2_rsID ON S2_GWAS_SNPs (SNPS);",
@@ -246,3 +244,8 @@ build_final_database <- function(project_root_path = here::here(),
 # DBI::dbListFields(con, "GeneAnnotations")
 # DBI::dbGetQuery(con, "SELECT * FROM GeneAnnotations LIMIT 5")
 # DBI::dbDisconnect(con)
+
+
+#' @rdname build_final_database
+#' @export
+cs_build_db <- build_final_database

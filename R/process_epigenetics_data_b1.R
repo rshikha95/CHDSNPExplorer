@@ -4,7 +4,7 @@
 #'
 #' This function performs the processing of outputs from the intersections between
 #' GWAS catalog and clinvar SNPs data with ChIP-seq. It takes the intersection results
-#' processes them to create summary tables, and runs downstream analyses includin
+#' processes them to create summary tables and runs downstream analyses including
 #' Transcription Factor Binding Site (TFBS) identification Conservation analysis
 #' and finding eQTLs.
 #'
@@ -124,3 +124,8 @@ read_and_tidy_intersections <- function(source_name, processed_data_dir = "proce
 
   return(significant_hits)
 }
+
+
+#' @rdname read_and_tidy_intersections
+#' @export
+cs_tidy_chip <- read_and_tidy_intersections

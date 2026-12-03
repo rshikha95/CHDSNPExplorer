@@ -2,6 +2,7 @@
 % Please edit documentation in R/identify_conserved_enhancers.R
 \name{run_conservation_analysis}
 \alias{run_conservation_analysis}
+\alias{cs_score_conservation}
 \title{Run Conservation Analysis on Putative Enhancers}
 \usage{
 run_conservation_analysis(
@@ -11,10 +12,18 @@ run_conservation_analysis(
   conda_exe_in_wsl = "/home/shikha/miniconda3/condabin/conda",
   phastcons_bw_path
 )
+
+cs_score_conservation(
+  final_detailed_table,
+  processed_data_dir = "processed_data",
+  wsl_exe_path = "C:/Program Files/WSL/wsl.exe",
+  conda_exe_in_wsl = "/home/shikha/miniconda3/condabin/conda",
+  phastcons_bw_path
+)
 }
 \arguments{
 \item{final_detailed_table}{A data.frame or data.table containing the detailed
-enhancer-SNP association data, typically the output of the summarization step.}
+enhancer-SNP association data, the output of the summarization step.}
 
 \item{processed_data_dir}{The directory where intermediate and final files will be stored.}
 

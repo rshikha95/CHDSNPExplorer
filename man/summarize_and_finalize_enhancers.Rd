@@ -2,9 +2,16 @@
 % Please edit documentation in R/summarize_and_finalize_enhancers_b2.R
 \name{summarize_and_finalize_enhancers}
 \alias{summarize_and_finalize_enhancers}
+\alias{cs_define_enhancers}
 \title{Summerize putative enhancers obtained from epigenetics data Intersections}
 \usage{
 summarize_and_finalize_enhancers(
+  all_hits_gwas,
+  all_hits_clinvar,
+  processed_data_dir = "processed_data"
+)
+
+cs_define_enhancers(
   all_hits_gwas,
   all_hits_clinvar,
   processed_data_dir = "processed_data"
@@ -31,5 +38,5 @@ It merges replicates, summarizes by unique enhancer, calculates summary stats
 (num_stages, num_marks), assigns developmental groups and creates both the
 final master enhancer list and the detailed enhancer-SNP association table.
 These summerized tables are used to perform downstream analyses like TFBS and
-Conservation to produce the final data tables.
+evolutionary conservation check and produce the final data tables.
 }

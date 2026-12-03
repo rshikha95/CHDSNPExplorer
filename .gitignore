@@ -9,5 +9,11 @@ annovar/
 raw_data/
 fimo_out/
 processed_data/
+extra/
 *.tar.gz
 *.sqlite
+*.log
+SNPsExplore/old/
+old/
+*/rsconnect/
+rsconnect/

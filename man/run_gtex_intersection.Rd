@@ -2,19 +2,30 @@
 % Please edit documentation in R/intersect_eQTLs.R
 \name{run_gtex_intersection}
 \alias{run_gtex_intersection}
+\alias{cs_map_eqtl}
 \title{Find regulatory CHD-SNPs by eQTL Overlaps in GTEx Data}
 \usage{
-run_gtex_intersection(final_detailed_table, path_to_gtex_dir)
+run_gtex_intersection(
+  final_detailed_table,
+  path_to_gtex_dir,
+  processed_data_dir = "processed_data"
+)
+
+cs_map_eqtl(
+  final_detailed_table,
+  path_to_gtex_dir,
+  processed_data_dir = "processed_data"
+)
 }
 \arguments{
 \item{final_detailed_table}{A data.frame/data.table containing the enhancer-SNP
-associations. Must include 'enh_chr', 'snp_pos', and 'risk_allele' (or 'rs_ID').}
+associations. Must include 'enh_chr', 'snp_pos' and 'risk_allele' (or 'rs_ID').}
 
 \item{path_to_gtex_dir}{The directory containing the GTEx heart tissue egenes files.}
 }
 \value{
 A single data.table containing all found eQTL overlaps from all GTEx
-  tissue files, or NULL if no overlaps are found.
+  tissue files or NULL if no overlaps are found.
 }
 \description{
 This function takes the enhancer-SNP association table and intersects

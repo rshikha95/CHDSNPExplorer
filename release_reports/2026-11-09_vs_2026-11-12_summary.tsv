@@ -1,0 +1,8 @@
+layer	old	new	added	removed	pct_change
+GWAS_SNPs	5383	5383	0	0	0
+ClinVar_SNPs	26792	26792	1	1	0
+Enhancers	4643	4643	0	0	0
+Enhancer_SNP_pairs	4645	4645	0	0	0
+TFBS_enhancers	23	23	0	0	0
+Conservation_rows	4643	4643	0	0	0
+eQTL_enhancers	109	109	0	0	0

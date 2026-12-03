@@ -9,7 +9,7 @@
 #' (num_stages, num_marks), assigns developmental groups and creates both the
 #' final master enhancer list and the detailed enhancer-SNP association table.
 #' These summerized tables are used to perform downstream analyses like TFBS and
-#' Conservation to produce the final data tables.
+#' evolutionary conservation check and produce the final data tables.
 #
 #' @param all_hits_gwas A data.table of tidy, significant GWAS intersection hits,
 #'   produced by `read_and_tidy_intersections()`.
@@ -133,3 +133,8 @@ summarize_and_finalize_enhancers <- function(all_hits_gwas,
     final_detailed_table = as.data.table(detailed_enhancer_snp_table)
   ))
 }
+
+#' @rdname summarize_and_finalize_enhancers
+#' @export
+cs_define_enhancers <- summarize_and_finalize_enhancers
+

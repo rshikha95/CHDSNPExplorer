@@ -2,9 +2,12 @@
 % Please edit documentation in R/identify_TFBS.R
 \name{run_tfbs_analysis}
 \alias{run_tfbs_analysis}
+\alias{cs_scan_tfbs}
 \title{Part D: Prepare FASTA and Run FIMO for TFBS Analysis}
 \usage{
 run_tfbs_analysis(Master_enhancer_list, processed_data_dir = "processed_data")
+
+cs_scan_tfbs(Master_enhancer_list, processed_data_dir = "processed_data")
 }
 \arguments{
 \item{Master_enhancer_list}{A data.table/data.frame of putative enhancers.}

@@ -2,28 +2,48 @@
 % Please edit documentation in R/gwas_data_processing_new.R
 \name{run_pipeline_part1}
 \alias{run_pipeline_part1}
-\title{Run Part 1 of the CHD Analysis Pipeline}
+\alias{cs_prep_snps}
+\title{CHD Analysis Pipeline: Part 1}
 \usage{
 run_pipeline_part1(
   force_download = FALSE,
-  annovar_exe_path,
-  annovar_db_path,
-  perl_exe_path
+  annovar_exe_path = NULL,
+  annovar_db_path = NULL,
+  perl_exe_path = NULL,
+  annovar_exe = annovar_exe_path,
+  annovar_db = annovar_db_path,
+  perl_exe = perl_exe_path
+)
+
+cs_prep_snps(
+  force_download = FALSE,
+  annovar_exe_path = NULL,
+  annovar_db_path = NULL,
+  perl_exe_path = NULL,
+  annovar_exe = annovar_exe_path,
+  annovar_db = annovar_db_path,
+  perl_exe = perl_exe_path
 )
 }
 \arguments{
-\item{force_download}{Logical. If TRUE, re-downloads raw data. Defaults to FALSE.}
+\item{force_download}{Logical. If TRUE, forces re-download and fresh extraction of GWAS and ClinVar data. Defaults to FALSE.}
 
-\item{annovar_exe_path}{A string containing the full path to the 'annotate_variation.pl' script.}
+\item{annovar_exe_path}{Full path to 'annotate_variation.pl' script.}
 
-\item{annovar_db_path}{A string containing the full path to the ANNOVAR 'humandb' directory.}
+\item{annovar_db_path}{Full path to ANNOVAR 'humandb' directory.}
 
-\item{perl_exe_path}{A string containing the full path to the 'perl.exe' interpreter.}
+\item{perl_exe_path}{Full path to the 'perl' executable.}
+
+\item{annovar_exe}{Alias for annovar_exe_path.}
+
+\item{annovar_db}{Alias for annovar_db_path.}
+
+\item{perl_exe}{Alias for perl_exe_path.}
 }
 \value{
 A list containing the paths to the two final output BED files: `gwas_bed_path` and `clinvar_bed_path`.
 }
 \description{
-This function replicates the original RMarkdown script from data download
-through ANNOVAR annotation and the creation of expanded non-coding BED files.
+This function performs the SNPs data download,
+it's ANNOVAR annotation and the creation of expanded non-coding BED CHD-SNP files.
 }

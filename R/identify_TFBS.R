@@ -60,11 +60,11 @@ run_tfbs_analysis <- function(Master_enhancer_list,
     shQuote(fasta_input_wsl)
   )
 
-  message(" -> Executing FIMO command in WSL. This may take a long time...")
+  message(" -> Executing FIMO command in WSL. This may take little longer...")
   message("    Command: ", paste(wsl_fimo_args, collapse = " "))
 
   # Execute the command and capture its output into an R object.
-  # This will cause R to wait (it will seem "stuck") until the command is completely finished.
+  # Note: This will cause R to wait (it will seem "stuck") until the command is completely finished.
   fimo_output_log <- system2(wsl_executable_path, args = wsl_fimo_args, stdout = TRUE, stderr = TRUE)
 
   # --- Check for Success and Print Log ---
@@ -73,7 +73,7 @@ run_tfbs_analysis <- function(Master_enhancer_list,
   cat(fimo_output_log, sep = "\n")
   message("--- End of FIMO Log ---")
 
-  # The best way to check for success is to see if the output directory was created.
+  # Note: The best way to check for success is to see if the output directory was created.
   default_fimo_output_dir <- here::here("fimo_out")
 
   if (dir.exists(default_fimo_output_dir)) {
@@ -85,3 +85,7 @@ run_tfbs_analysis <- function(Master_enhancer_list,
     return(FALSE)
   }
 }
+
+#' @rdname run_tfbs_analysis
+#' @export
+cs_scan_tfbs <- run_tfbs_analysis

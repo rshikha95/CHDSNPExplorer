@@ -2,9 +2,12 @@
 % Please edit documentation in R/process_epigenetics_data_b1.R
 \name{read_and_tidy_intersections}
 \alias{read_and_tidy_intersections}
+\alias{cs_tidy_chip}
 \title{Analyze epigenetics data Intersections with SNPs within 150bp expanded elements}
 \usage{
 read_and_tidy_intersections(source_name, processed_data_dir = "processed_data")
+
+cs_tidy_chip(source_name, processed_data_dir = "processed_data")
 }
 \value{
 processed epigenetic fetal heart data (from cotney's lab)
@@ -12,7 +15,7 @@ processed epigenetic fetal heart data (from cotney's lab)
 \description{
 This function performs the processing of outputs from the intersections between
 GWAS catalog and clinvar SNPs data with ChIP-seq. It takes the intersection results
-processes them to create summary tables, and runs downstream analyses includin
+processes them to create summary tables and runs downstream analyses including
 Transcription Factor Binding Site (TFBS) identification Conservation analysis
 and finding eQTLs.
 }
