@@ -249,7 +249,6 @@ ui <- dashboardPage(
                            uiOutput("region_search_results_ui") %>% withSpinner()))
       ),
 
-      # --- ABOUT VIEW ---
       # --- ABOUT & USER GUIDE VIEW ---
       tabItem(tabName = "about_view",
               fluidRow(
