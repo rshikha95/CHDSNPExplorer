@@ -39,7 +39,50 @@ To ensure long-term sustainability, the platform features an automated pipeline 
 
 ---
 
-## Installation
+## Installation Guide
+
+
+`CardioSNP2Enhancer` integrates packages from both **CRAN** and **Bioconductor**. Choose whichever installation method suits your current workflow:
+
+---
+
+### Method 1: Ultra-Fast Parallel Install via `pak` (Recommended)
+
+[`pak`](https://pak.r-lib.org/) is the fastest and most reliable installer. It resolves GitHub, CRAN and Bioconductor dependencies in parallel using pre-compiled binaries, cutting installation time from 20 minutes down to ~2 minutes:
+
+```r
+# 1. Install pak if not already present
+if (!requireNamespace("pak", quietly = TRUE)) {
+  install.packages("pak")
+}
+
+# 2. Fast, parallel installation of package and all Bioconductor dependencies
+pak::pkg_install("rshikha95/CHDSNPExplorer")
+
+### Method 2: Standard Installation via `BiocManager`
+
+# 1. Install BiocManager if needed
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) {
+  install.packages("BiocManager")
+}
+
+# 2. Directly install from GitHub with Bioconductor dependency resolution
+BiocManager::install("rshikha95/CHDSNPExplorer")
+
+
+### Method 3: Classic Installation via `remotes`
+
+# 1. Install required bootstrap managers
+
+```r
+if (!requireNamespace("BiocManager", quietly = TRUE)) install.packages("BiocManager")
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+
+# 2. Install from GitHub
+remotes::install_github("rshikha95/CHDSNPExplorer")
+
 
 You can install the development version of **CardioSNP2Enhancer** directly from GitHub:
 

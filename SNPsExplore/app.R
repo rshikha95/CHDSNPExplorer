@@ -250,13 +250,156 @@ ui <- dashboardPage(
       ),
 
       # --- ABOUT VIEW ---
+      # --- ABOUT & USER GUIDE VIEW ---
       tabItem(tabName = "about_view",
-              h2("About CardioSNP2Enhancer"),
-              p("This application supports the discovery and exploration of non-coding regulatory variants in congenital heart disease:"),
-              p(tags$strong("Vashisht, S., Suryan, A., and Winata, C. (2026). CardioSNP2Enhancer: An R Package and automated pipeline for the integrative analysis of non-coding variants in Congenital Heart Disease.")),
-              p(paste("Database Release Date:", db_build_date)),
-              p("Contact: svashisht@iimcb.gov.pl | cwinata@iimcb.gov.pl"),
-              p("Source Code & Database Releases:", tags$a(href = "https://github.com/rshikha95/CHDSNPExplorer", "https://github.com/rshikha95/CHDSNPExplorer", target = "_blank"))
+              fluidRow(
+                box(
+                  title = tagList(icon("info-circle"), "About CardioSNP2Enhancer"),
+                  status = "primary", solidHeader = TRUE, width = 12,
+                  h3("CardioSNP2Enhancer: Decoding Non-Coding Variants in Congenital Heart Disease"),
+                  p(class = "lead", "A dynamic, reproducible platform integrating computational functional genomics with in vivo zebrafish developmental assays to prioritize functional cardiac enhancers harboring CHD-associated variants."),
+                  p("Over 90% of genetic variants associated with Congenital Heart Disease (CHD) from Genome wide association studies (GWAS) reside within non-coding genomic regions. CardioSNP2Enhancer systematically identifies which of these non-coding variants lie within active cardiac enhancers, predicts their disruption of transcription factor binding sites (TFBS), scores their evolutionary conservation across 100 vertebrate genomes and links them to target genes via cardiac eQTL colocalizations."),
+                  p(em(paste("Current Database Release Date:", db_build_date)))
+                )
+              ),
+
+              # --- USER GUIDE ---
+              fluidRow(
+                box(
+                  title = tagList(icon("book-open"), "User Guide: How to Use the Web Explorer"),
+                  status = "success", solidHeader = TRUE, width = 12,
+
+                  h4(strong("1. Explore by Variant (SNP View)")),
+                  p("Browse curated catalogs of disease-associated variants and inspect their linked regulatory features:"),
+                  tags$ul(
+                    tags$li(strong("Select Source:"), " Choose between ", tags$em("Prioritized Cardiac Enhancer SNPs"), " (the core functional enhancer hits), ", tags$em("GWAS Catalog CHD-SNPs"), " (risk loci), or ", tags$em("ClinVar CHD-SNPs"), " (clinical variants)."),
+                    tags$li(strong("Search & Filter:"), " Use the column filter boxes or global search bar to isolate traits (e.g., 'Tetralogy of Fallot', 'Septal Defect'), chromosomes, or gene symbols."),
+                    tags$li(strong("Inspect Linked Details:"), " Click on any row in the table. The view automatically scrolls down to display the associated cardiac enhancer, disrupted transcription factor motifs (JASPAR 2022 CORE), 100-way vertebrate phastCons conservation scores and GTEx cardiac eQTL target genes."),
+                    tags$li(strong("View in UCSC Browser:"), " Click the blue button 'View in UCSC Browser' to launch the UCSC Genome Browser pre-loaded with custom visual tracks for that enhancer and SNP.")
+                  ),
+                  hr(),
+
+                  h4(strong("2. Search by Candidate Gene")),
+                  p("Investigate the cis-regulatory landscape surrounding a specific cardiac gene of interest:"),
+                  tags$ul(
+                    tags$li(strong("Enter Gene Symbol:"), " Type any official human gene symbol (e.g., ", tags$code("MYBPC3"), ", ", tags$code("ACTN2"), ", ", tags$code("NKX2-5"), ", ", tags$code("TBX5"), ")."),
+                    tags$li(strong("Set Flanking Window:"), " Specify the flanking search distance in base pairs (default is 1,000,000 bp for a ±1 Mb regulatory domain)."),
+                    tags$li(strong("Review Regulatory Hits:"), " The app returns all candidate enhancers in that window, calculating relative distance and positioning (Upstream, Intronic/Overlapping or Downstream).")
+                  ),
+                  hr(),
+
+                  h4(strong("3. Genomic Region & rsID Search")),
+                  p("Query arbitrary chromosomal intervals or specific variant identifiers:"),
+                  tags$ul(
+                    tags$li(strong("By Coordinates:"), " Select 'Genomic Coordinates' and enter a region formatted as ", tags$code("chr10:80898707-80899220"), " to retrieve all overlapping enhancers."),
+                    tags$li(strong("By rsID:"), " Select 'rsID' and enter any dbSNP accession number (e.g., ", tags$code("rs12724121"), " or ", tags$code("rs1769758"), ").")
+                  ),
+                  hr(),
+
+                  h4(strong("4. Exporting Data (CSV)")),
+                  p("Every search view contains a green ", strong("Download Table (CSV)"), " button. Clicking it immediately exports your filtered, curated table for downstream analysis in Excel, Python, or R.")
+                )
+              ),
+
+              # --- R PACKAGE INSTALLATION & LOCAL USAGE ---
+              fluidRow(
+                box(
+                  title = tagList(icon("download"), "R Package Installation & Local Use"),
+                  status = "primary", solidHeader = TRUE, width = 12,
+                  p("For large-scale computational workflows, pipeline re-runs or custom querying, install the ",
+                    tags$strong("CardioSNP2Enhancer"), " R package locally from GitHub using any of the methods below:"),
+
+                  fluidRow(
+                    # Method 1: pak
+                    column(width = 4,
+                           h4(strong("Method 1: pak (Fastest")),
+                           p("Resolves GitHub, CRAN & Bioconductor dependencies in parallel with fast pre-compiled binaries:"),
+                           tags$pre(style = "background-color: #f8f9fa; border: 1px solid #e9ecef; font-size: 11px;",
+                                    tags$code(
+                                      '# 1. Install pak if needed\nif (!requireNamespace("pak", quietly = TRUE)) {\n  install.packages("pak")\n}\n\n# 2. Fast parallel install\npak::pkg_install("rshikha95/CHDSNPExplorer")'
+                                    )
+                           )
+                    ),
+                    # Method 2: BiocManager
+                    column(width = 4,
+                           h4(strong("Method 2: BiocManager")),
+                           p("Standard for Bioconductor users; synchronizes dependencies with your active Bioc release:"),
+                           tags$pre(style = "background-color: #f8f9fa; border: 1px solid #e9ecef; font-size: 11px;",
+                                    tags$code(
+                                      '# 1. Install BiocManager\nif (!requireNamespace("BiocManager", quietly = TRUE)) {\n  install.packages("BiocManager")\n}\n\n# 2. Direct GitHub install\nBiocManager::install("rshikha95/CHDSNPExplorer")'
+                                    )
+                           )
+                    ),
+                    # Method 3: remotes
+                    column(width = 4,
+                           h4(strong("Method 3: remotes")),
+                           p("Classic GitHub installation (requires BiocManager for Bioconductor packages):"),
+                           tags$pre(style = "background-color: #f8f9fa; border: 1px solid #e9ecef; font-size: 11px;",
+                                    tags$code(
+                                      '# 1. Install managers\nif (!requireNamespace("BiocManager", quietly = TRUE))\n  install.packages("BiocManager")\nif (!requireNamespace("remotes", quietly = TRUE))\n  install.packages("remotes")\n\n# 2. Install package\nremotes::install_github("rshikha95/CHDSNPExplorer")'
+                                    )
+                           )
+                    )
+                  ),
+
+                  # Technical Callout
+                  div(class = "alert alert-warning", style = "margin-top: 15px; margin-bottom: 0px;",
+                      icon("exclamation-triangle"),
+                      strong(" First-Time Installation Notes:"),
+                      tags$ul(
+                        tags$li(strong("Reference Genome Download: "), "The package imports ", tags$code("BSgenome.Hsapiens.UCSC.hg38"), " for TFBS sequence extraction, which downloads the full human reference genome (~800 MB). Ensure a stable internet connection during initial setup."),
+                        tags$li(strong("Full Pipeline Execution: "), "If re-running the raw pipeline from scratch, ensure ", tags$code("bedtools"), ", ", tags$code("perl"), " (for ANNOVAR), and ", tags$code("fimo"), " (MEME Suite) are available in your system ", tags$code("PATH"), ".")
+                      )
+                  )
+                )
+              ),
+
+              # --- DATA PROVENANCE & BENCHMARKING ---
+              fluidRow(
+                box(
+                  title = tagList(icon("database"), "Data Provenance & Epigenomic Integration"),
+                  status = "info", solidHeader = TRUE, width = 6,
+                  tags$ul(
+                    tags$li(strong("Primary Variants:"), " NHGRI-EBI GWAS Catalog (P < 5e-8) & NCBI ClinVar (GRCh38)."),
+                    tags$li(strong("Fetal Heart Epigenomics:"), " Human embryonic and fetal heart ChIP-seq profiles across 9 Carnegie stages (CS13–CS23; Cotney et al., 2015) for H3K27ac, H3K4me1, and H3K4me3."),
+                    tags$li(strong("Motif Disruptions:"), " FIMO (MEME Suite v5.4.1) against 841 vertebrate position weight matrices from the JASPAR 2022 CORE collection (q < 0.05)."),
+                    tags$li(strong("Evolutionary Conservation:"), " UCSC 100-way vertebrate alignment phastCons scores."),
+                    tags$li(strong("Human Cardiac eQTLs:"), " GTEx project v8 across Heart Left Ventricle, Heart Atrial Appendage, Artery Aorta, and Artery Coronary.")
+                  )
+                ),
+                box(
+                  title = tagList(icon("check-double"), "In Vivo Experimental Validation"),
+                  status = "info", solidHeader = TRUE, width = 6,
+                  p("To confirm predictive accuracy, computational candidates prioritized by this platform were functionally validated ", em("in vivo"), " in transgenic zebrafish embryos across two independent minimal promoter systems (", code("e1b-Tol2-GFP"), " and ", code("pGG4-mRFP"), "):"),
+                  tags$ul(
+                    tags$li(strong("100% In Vivo Regulatory Activity:"), " All 5 tested candidate enhancers drove robust reporter activity in zebrafish embryos."),
+                    tags$li(strong("Cardiac Specificity:"), " 4 of 5 elements (E1 [ACTN2], E3 [CSK], E4 [ZMIZ1], E5 [NOS3]) drove specific expression in the developing heart."),
+                    tags$li(strong("Systemic Homeostasis:"), " Enhancer E7 [CCDC97] directed expression specifically to epidermal ionocytes, implicating systemic electrolyte regulation in cardiovascular susceptibility.")
+                  )
+                )
+              ),
+
+              # --- CITATION, CODE & CONTACT ---
+              fluidRow(
+                box(
+                  title = tagList(icon("graduation-cap"), "Citation & Contact Information"),
+                  status = "warning", solidHeader = TRUE, width = 12,
+                  p("If you use this application or the underlying dataset in your research, please cite:"),
+                  tags$blockquote(
+                    tags$strong("Vashisht, S., Suryan, A., and Winata, C. (2026)."),
+                    " CardioSNP2Enhancer: An R Package and automated pipeline for the integrative analysis of non-coding variants in Congenital Heart Disease.",
+                    tags$br(),
+                    tags$em("Manuscript submitted.")
+                  ),
+                  p("Foundational analytical methodology:"),
+                  p(tags$strong("Vashisht, S., et al. (2025). "), "Computational analysis of congenital heart disease associated SNPs: unveiling their impact on the gene regulatory system. ", tags$em("BMC Genomics"), ", 26(1):123. DOI: 10.1186/s12864-025-11234-x"),
+                  hr(),
+                  p(strong("Source Code & Database Releases: "), tags$a(href = "https://github.com/rshikha95/CHDSNPExplorer", "https://github.com/rshikha95/CHDSNPExplorer", target = "_blank")),
+                  p(strong("Principal Investigator / Corresponding Author: "), "Cecilia Winata (", tags$a(href = "mailto:cwinata@iimcb.gov.pl", "cwinata@iimcb.gov.pl"), ")"),
+                  p(strong("Developer / Maintainer: "), "Shikha Vashisht (", tags$a(href = "mailto:svashisht@iimcb.gov.pl", "svashisht@iimcb.gov.pl"), ")"),
+                  p("Laboratory of Zebrafish Developmental Genomics, International Institute of Molecular and Cell Biology in Warsaw (IIMCB), Poland.")
+                )
+              )
       )
     )
   )
